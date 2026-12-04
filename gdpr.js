@@ -14,11 +14,43 @@
   var KEY = 'cc_consent_v1';
   var VERSION = 1;
   var POLICY = 'Ochrana-udaju.dc.html#cookies';
+  var GA_ID = 'G-F2VZ5NV2NV'; // Google Analytics 4 – načte se až po souhlasu s analytickými cookies
+
+  // Google Analytics 4: bez souhlasu se nic nenačítá ani neposílá
+  function ga() {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    if (window.CCConsent.has('analytics')) {
+      window['ga-disable-' + GA_ID] = false;
+      if (!document.getElementById('cc-ga')) {
+        gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        var s = document.createElement('script');
+        s.id = 'cc-ga'; s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      }
+    } else if (document.getElementById('cc-ga') || /(^|; )_ga/.test(document.cookie)) {
+      // souhlas odvolán: zastavit měření a smazat cookies Google Analytics
+      window['ga-disable-' + GA_ID] = true;
+      document.cookie.split('; ').forEach(function (c) {
+        var n = c.split('=')[0];
+        if (n.indexOf('_ga') === 0) {
+          var host = location.hostname.split('.');
+          while (host.length) {
+            document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + host.join('.');
+            host.shift();
+          }
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        }
+      });
+    }
+  }
 
   function load() {
     try {
       var d = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (d && d.v === VERSION) return d;
+      if (d && d.v === VERSION && (Date.now() - Date.parse(d.ts)) < 365 * 24 * 3600 * 1000) return d; // souhlas platí 12 měsíců
     } catch (e) {}
     return null;
   }
@@ -27,6 +59,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
     state = d;
     activate();
+    ga();
     try { window.dispatchEvent(new CustomEvent('cc-consent', { detail: d })); } catch (e) {}
     return d;
   }
@@ -102,7 +135,7 @@
       wrap.appendChild(el('div', 'font:800 20px/1.2 \'Bricolage Grotesque\',' + FONT + ';margin-bottom:6px', 'Nastavení cookies'));
       wrap.appendChild(el('p', 'margin:0 0 8px;font-size:15px;line-height:1.5;color:#3B4738', 'Vyberte, které kategorie cookies smíme používat. Souhlas je dobrovolný a můžete ho kdykoli odvolat.'));
       wrap.appendChild(row('cc-nec', 'Nezbytné', 'Zajišťují chod webu a pamatují si tuto vaši volbu. Nelze je vypnout.', true, true));
-      wrap.appendChild(row('cc-ana', 'Analytické', 'Anonymní statistiky návštěvnosti, abychom věděli, co na webu zlepšit. Zatím žádné nepoužíváme.', !!(state && state.analytics), false));
+      wrap.appendChild(row('cc-ana', 'Analytické', 'Statistiky návštěvnosti (Google Analytics), abychom věděli, co na webu zlepšit. Bez reklamních funkcí.', !!(state && state.analytics), false));
       wrap.appendChild(row('cc-mkt', 'Marketingové', 'Měření reklam a vložený obsah třetích stran. Zatím žádné nepoužíváme.', !!(state && state.marketing), false));
       var b2 = el('div', 'display:flex;gap:10px;flex-wrap:wrap;margin-top:12px');
       var sv = el('button', BTN_DARK, 'Uložit výběr'); sv.type = 'button';
@@ -122,6 +155,7 @@
 
   function init() {
     activate();
+    ga();
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('[data-cookie-settings]');
       if (a) { e.preventDefault(); openDialog(true); }
