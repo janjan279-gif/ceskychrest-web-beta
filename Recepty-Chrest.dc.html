@@ -94,7 +94,7 @@ a{color:#2E4A26}a:hover{color:#17241A}
 
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 20px">
 <sc-for list="{{shown}}" as="r" hint-placeholder-count="8">
-<a href="#" style="background: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: #17241A">
+<a href="{{r.href}}" style="background: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: #17241A">
 <span style="position: relative; display: block; height: 180px; background: {{r.tile}}">
 <sc-if value="{{r.hasImg}}" hint-placeholder-val="{{true}}">
 <img src="{{r.img}}" alt="{{r.alt}}" style="display: block; width: 100%; height: 180px; object-fit: cover">
@@ -215,6 +215,7 @@ class Component extends DCLogic {
     const shown = list.slice(0, limit).map((r) => Object.assign({}, r, {
       tags: r.veg.map((v) => vegMap[v]),
       tile: vegMap[r.veg[0]].tile,
+      href: 'Recept-Detail.dc.html?id=' + r.id,
       hasImg: !!r.img,
       noImg: !r.img,
       featured: r.id === FEATURED,
