@@ -158,6 +158,19 @@ a{color:#2E4A26}a:hover{color:#17241A}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":5600}}'>
 class Component extends DCLogic {
+  componentDidMount() {
+    // Předvolba filtrů z odkazu, např. Recepty-Chrest.dc.html?veg=b&quick=1
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const patch = {};
+      if (q.has('veg')) patch.veg = q.get('veg').split(',').filter((x) => ['b', 'z', 'k'].indexOf(x) >= 0);
+      if (q.has('kind')) patch.kind = q.get('kind');
+      if (q.get('quick') === '1') patch.quick = true;
+      if (q.get('slav') === '1') patch.slav = true;
+      if (q.get('top') === '1') patch.top = true;
+      if (Object.keys(patch).length) this.setState(patch);
+    } catch (e) {}
+  }
   renderVals() {
     const T = {"ink": "#17241A", "surface": "#FFFFFF", "line": "#B9C4A6", "chipOn": "#17241A", "primary": "#2E4A26"};
     const VEG = [{"id": "b", "label": "Bílý chřest", "dot": "#E9DFBF", "dotLine": "#9C8C5A", "chipTint": "#F4EFDF", "tagBg": "#F1EAD3", "tagFg": "#4A4128", "tile": "#EFE7CF"}, {"id": "z", "label": "Zelený chřest", "dot": "#4F7A2E", "dotLine": "#4F7A2E", "chipTint": "#E2EBCF", "tagBg": "#DCE8C4", "tagFg": "#24401C", "tile": "#D5E2BA"}, {"id": "k", "label": "Křen", "dot": "#8A6232", "dotLine": "#8A6232", "chipTint": "#EFE3D1", "tagBg": "#EBDDC8", "tagFg": "#3F3029", "tile": "#E4D3BA"}];
