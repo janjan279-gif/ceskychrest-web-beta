@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Návod – Český chřest</title>
+<script src="./support.js"></script>
+<script src="./gdpr.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:#2E4A26}a:hover{color:#17241A}
+</style>
+</helmet>
+<div style="font-family: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif; background: #EEF1E7">
+<sc-if value="{{isC}}" hint-placeholder-val="{{true}}">
+<div style="background: #0F1A11; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 6px clamp(16px, 4vw, 40px); box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; font-weight: 600">
+<a href="Rozcestnik.dc.html" style="color: #FFFFFF; display: inline-flex; align-items: center; gap: 6px; min-height: 36px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Farma v Hostíně u Vojkovic</a>
+<a href="Kren.dc.html" style="color: #D9B98A; min-height: 36px; display: inline-flex; align-items: center">Také pěstujeme Mělnický křen</a>
+</div>
+</div>
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3E7DA">
+<div style="max-width: 1280px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 40px); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap">
+<a href="Main.dc.html" aria-label="Český chřest – úvodní stránka" style="display: flex"><img src="assets/dfeb2b4957f1c09237840390540f261b.jpg" alt="Český chřest" style="height: 56px; width: auto; display: block"></a>
+<nav aria-label="Hlavní navigace" style="display: flex; gap: 10px 24px; flex-wrap: wrap; font-weight: 600; font-size: 16px">
+<a href="Main.dc.html" style="text-decoration: none; color: #17241A">Sezóna a prodej</a>
+<a href="Main.dc.html" style="text-decoration: none; color: #17241A">Novinky</a>
+<a href="Main.dc.html" style="text-decoration: none; color: #17241A">Události</a>
+<a href="Recepty-Chrest.dc.html" style="text-decoration: none; color: #17241A; border-bottom: 3px solid #2E4A26; padding-bottom: 4px">Recepty</a>
+<a href="Main.dc.html" style="text-decoration: none; color: #17241A">O farmě</a>
+<a href="Eshop.dc.html" style="text-decoration: none; color: #17241A">E-shop (v přípravě)</a>
+</nav>
+</div>
+</header>
+<main style="background: #EEF1E7">
+<div style="max-width: 860px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px) 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; color: #17241A">
+<span style="font-size: 14px"><a href="{{back}}" style="color: #2E4A26">‹ Zpět na recepty</a></span>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #2E4A26">{{kind}}</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Helvetica Neue', Helvetica, sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.03em">{{title}}</h1>
+<sc-if value="{{hasIntro}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 18px; line-height: 1.55">{{intro}}</p></sc-if>
+<sc-if value="{{hasVideo}}" hint-placeholder-val="{{false}}"><a href="{{video}}" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #2E4A26; color: #FFFFFF; font-weight: 700; text-decoration: none">Přehrát video na YouTube</a></sc-if>
+<ul style="margin: 0; padding: 0; list-style: none; background: #FFFFFF; border-radius: 20px; padding: 8px 26px; font-size: 18px; line-height: 1.5">
+<sc-for list="{{items}}" as="i" hint-placeholder-count="5"><li style="padding: 14px 0; border-bottom: 1px solid #E3E7DA">{{i.txt}}</li></sc-for>
+</ul>
+</div>
+</main>
+<footer style="background: #FFFFFF; border-top: 1px solid #E3E7DA">
+<div style="max-width: 1280px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px); box-sizing: border-box; display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font-size: 14px; color: #3B4738">
+<span>© Český chřest, s.r.o. · Hostín u Vojkovic · <a href="mailto:info@ceskychrest.cz">info@ceskychrest.cz</a></span>
+<span>Recepty sdílíme s webem melnickykren.cz.</span>
+<span><a href="Ochrana-udaju.dc.html">Ochrana osobních údajů</a> · <a href="Ochrana-udaju.dc.html#cookies" data-cookie-settings>Nastavení cookies</a></span>
+</div>
+</footer>
+</sc-if>
+<sc-if value="{{isK}}" hint-placeholder-val="{{false}}">
+<div style="background: #2F2521; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 6px clamp(16px, 4vw, 40px); box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; font-weight: 600">
+<a href="Rozcestnik.dc.html" style="color: #FFFFFF; display: inline-flex; align-items: center; gap: 6px; min-height: 36px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Farma v Hostíně u Vojkovic</a>
+<a href="Main.dc.html" style="color: #BF935B; min-height: 36px; display: inline-flex; align-items: center">Také pěstujeme Český chřest</a>
+</div>
+</div>
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E8DCC9">
+<div style="max-width: 1280px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 40px); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap">
+<a href="Kren.dc.html" aria-label="Mělnický křen – úvod" style="display: flex"><img src="assets/7515213c24efc074fffd98e275f8f2fd.png" alt="Mělnický křen" style="height: 64px; width: auto; display: block"></a>
+<nav aria-label="Hlavní navigace" style="display: flex; gap: 10px 24px; flex-wrap: wrap; font-weight: 600; font-size: 16px">
+<a href="Kren.dc.html" style="text-decoration: none; color: #2A211D">Náš křen</a>
+<a href="Kren.dc.html" style="text-decoration: none; color: #2A211D">Kde koupit</a>
+<a href="Recepty-Kren.dc.html" aria-current="page" style="text-decoration: none; color: #2A211D; border-bottom: 3px solid #473832; padding-bottom: 4px">Recepty</a>
+<a href="Kren.dc.html" style="text-decoration: none; color: #2A211D">O nás</a>
+<a href="Kren.dc.html" style="text-decoration: none; color: #2A211D">Kontakt</a>
+</nav>
+</div>
+</header>
+<main style="background: #F6EFE4">
+<div style="max-width: 860px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px) 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; color: #2A211D">
+<span style="font-size: 14px"><a href="{{back}}" style="color: #473832">‹ Zpět na recepty</a></span>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #473832">{{kind}}</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Helvetica Neue', Helvetica, sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.03em">{{title}}</h1>
+<sc-if value="{{hasIntro}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 18px; line-height: 1.55">{{intro}}</p></sc-if>
+<sc-if value="{{hasVideo}}" hint-placeholder-val="{{false}}"><a href="{{video}}" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #473832; color: #FFFFFF; font-weight: 700; text-decoration: none">Přehrát video na YouTube</a></sc-if>
+<ul style="margin: 0; padding: 0; list-style: none; background: #FFFFFF; border-radius: 20px; padding: 8px 26px; font-size: 18px; line-height: 1.5">
+<sc-for list="{{items}}" as="i" hint-placeholder-count="5"><li style="padding: 14px 0; border-bottom: 1px solid #E3E7DA">{{i.txt}}</li></sc-for>
+</ul>
+</div>
+</main>
+<footer style="background: #FFFFFF; border-top: 1px solid #E8DCC9">
+<div style="max-width: 1280px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px); box-sizing: border-box; display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font-size: 14px; color: #5A4D45">
+<span>© Český chřest, s.r.o. · Hostín u Vojkovic · <a href="mailto:info@melnickykren.cz">info@melnickykren.cz</a></span>
+<span>Recepty sdílíme s webem ceskychrest.cz.</span>
+<span><a href="Ochrana-udaju.dc.html">Ochrana osobních údajů</a> · <a href="Ochrana-udaju.dc.html#cookies" data-cookie-settings>Nastavení cookies</a></span>
+</div>
+</footer>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    // Návod se vybírá z adresy: Navod.dc.html?id=skladovani
+    try {
+      const id = new URLSearchParams(window.location.search).get('id');
+      if (id) this.setState({ id: id });
+    } catch (e) {}
+  }
+  renderVals() {
+    const G = [{"id": "cerstvost", "kind": "Návod", "theme": "c", "title": "Jak poznat čerstvý chřest", "back": "Recepty-Chrest.dc.html", "items": ["Český chřest se sklízí zhruba od poloviny dubna do konce června. Mimo tuto dobu obvykle nepochází od nás a bývá méně čerstvý.", "Čerstvý bílý chřest má pevné, sevřené hlavičky a lesklý povrch. Při naříznutí z něj vytéká míza.", "Čerstvý bílý chřest se nedá ohnout, praskne. Gumový raději nekupujte. U zeleného chřestu lehký ohyb nevadí.", "Čerstvé výhonky o sebe vrzají a nejsou svraštělé. Řez na jejich spodním konci nesmí být výrazně suchý.", "Čerstvý chřest příjemně voní, nikdy nezapáchá."]}, {"id": "priprava", "kind": "Návod", "theme": "c", "title": "Příprava chřestu před vařením", "back": "Recepty-Chrest.dc.html", "items": ["Chřest omyjte a odkrojte dřevnaté konce. Podle čerstvosti jde obvykle o 0,1 až 1 cm.", "Bílý chřest oloupejte celý až po hlavičku, protože slupka obsahuje hořké silice.", "Zelený chřest stačí oloupat zhruba v poslední třetině. Mladý, tenký výhonek se neloupe vůbec, u silnějšího stačí oloupat spodní konec.", "Postačí běžná škrabka, speciální škrabka na chřest nebo mrkev však ušetří čas.", "Loupejte vždy od hlavičky dolů. Výhonek držte mezi palcem a ukazováčkem a spodní konec opřete o zápěstí. Nebo ho položte na prkénko, přidržte za hlavičku a otáčejte jím, aby se nelámal."]}, {"id": "loupani", "kind": "Video", "theme": "c", "title": "Jak na loupání chřestu s Jirkou Šafářem", "back": "Recepty-Chrest.dc.html", "intro": "Zakladatel farmy Jirka Šafář ukazuje, jak se chřest správně loupe. Obsah videa odpovídá návodu Příprava chřestu před vařením.", "video": "https://www.youtube.com/watch?v=57sLbPMwhlo", "items": ["Chřest omyjte a odkrojte dřevnaté konce, obvykle 0,1 až 1 cm.", "Bílý chřest oloupejte celý až po hlavičku, zelený jen zhruba v poslední třetině.", "Loupejte vždy od hlavičky dolů a výhonek pevně přidržujte, aby se nelámal."]}, {"id": "skladovani", "kind": "Návod", "theme": "c", "title": "Skladování chřestu", "back": "Recepty-Chrest.dc.html", "items": ["Chřest je nejlepší co nejčerstvější, ideálně několik hodin po sklizni. Proto je tuzemský lepší než dovážený.", "V lednici při teplotě kolem +5 °C vydrží nejdéle týden. Nejlepší je ale zpracovat ho co nejdřív, protože skladováním ztrácí chuť i cukry.", "Zabalte ho do vlhké utěrky. Mírně povadlý chřest oživíte namočením do vody.", "Syrový chřest nezamrazujte. Pokud to jinak nejde, zamrazte ho tepelně upravený, kvalitu čerstvého však mít nebude."]}, {"id": "kren-tipy", "kind": "Tipy", "theme": "k", "title": "Sedm rychlých tipů, jak použít křen", "back": "Recepty-Kren.dc.html", "items": ["Se zakysanou smetanou jako zálivka na zapečené brambory.", "Lžička do salátového dresinku.", "K míchaným nebo zastřeným vejcím.", "Do hummusu pro výraznější chuť.", "Místo wasabi k sushi.", "Do šťouchaných brambor.", "K guláši. Pozor, vařením křen pálivost ztrácí."]}];
+    const g = G.find((x) => x.id === (this.state && this.state.id)) || G[0];
+    return {
+      isC: g.theme === 'c', isK: g.theme === 'k',
+      kind: g.kind, title: g.title, back: g.back,
+      hasIntro: !!g.intro, intro: g.intro || '',
+      hasVideo: !!g.video, video: g.video || '#',
+      items: (g.video ? [] : g.items).map((t) => ({ txt: t }))
+    };
+  }
+}
+</script>
+</body>
+</html>
